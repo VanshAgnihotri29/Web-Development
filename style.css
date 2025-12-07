@@ -1,0 +1,443 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Global Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  /* UPDATED: Solid Black Background */
+  background-color: #000; 
+  /* UPDATED: White Text for visibility on black */
+  color: #fff; 
+  line-height: 1.6;
+}
+
+/* --- Theme Colors --- */
+/* Primary/Dark: Black (Transparent) - Now solid black for sections too */
+/* Accent/Neon: Bright Gold/Yellow */
+:root {
+  --primary-color: #fff; /* White for main body headers/text to stand out */
+  --primary-gradient-start: #00796b;
+  --primary-gradient-end: #004d40;
+  --accent-color: #ffb300; /* Bright Gold for Neon (used for stroke/border) */
+  --accent-hover-color: #ffce54; /* Lighter Gold */
+  --text-light: #fff; /* White (used for fill/inside color) */
+  --text-dark: #333;
+  --box-shadow: 0 4px 10px rgba(255, 255, 255, 0.15); /* Adjusted shadow for dark background */
+  --header-footer-bg: rgba(0, 0, 0, 0.85); /* Slightly less transparent black for better contrast */
+  --neon-shadow-strong: 0 0 7px var(--accent-color), 0 0 10px var(--accent-hover-color);
+  --neon-shadow-reduced: 0 0 3px var(--accent-color), 0 0 5px var(--accent-hover-color); 
+  --shine-highlight: #ffeeaa; 
+}
+
+/* Header & Navigation */
+header {
+  /* Adjusted background to a less transparent black to look more solid on a black page */
+  background: var(--header-footer-bg);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+  text-align: center;
+  opacity: 1; 
+}
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav .logo {
+  font-size: 28px;
+  font-weight: 600;
+  /* UPDATED: Text-Stroke Effect */
+  color: var(--text-light); /* Inside color is WHITE */
+  letter-spacing: 1px;
+  text-shadow: none; /* Remove previous shadow/shine */
+
+  /* Yellow Border/Stroke Effect */
+  -webkit-text-stroke-width: 1.5px; /* Width of the border */
+  -webkit-text-stroke-color: var(--accent-color); /* Color of the border (Bright Yellow) */
+}
+nav ul {
+  list-style: none;
+  display: flex;
+}
+nav ul li {
+  margin-left: 20px;
+}
+nav ul li a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+nav ul li a:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+  text-shadow: var(--neon-shadow-strong);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  background-image: url('1.jpg'); 
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  text-align: center;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-description {
+  font-size: 22px;
+  margin-bottom: 30px;
+}
+.cta-button {
+  background-color: var(--accent-color);
+  color: var(--text-dark); /* Dark text on neon button for better contrast */
+  padding: 18px 40px;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+.cta-button:hover {
+  background-color: var(--accent-hover-color);
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Why Choose Us Section */
+.why-choose-us {
+  /* UPDATED: Solid black background */
+  background-color: #000;
+  padding: 55px 20px;
+  text-align: center;
+}
+.why-choose-us h2 {
+  font-size: 36px;
+  font-weight: bold;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+.why-choose-us p {
+  font-size: 18px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+/* About Section */
+.about {
+  max-width: 1000px;
+  margin: 40px auto;
+  /* UPDATED: Background for interior sections set to a very dark gray/black */
+  background: #111; 
+  padding: 40px 20px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.08); /* Adjusted shadow for dark background */
+}
+.about-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.about-header h2 {
+  font-size: 36px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  margin-bottom: 10px;
+  position: relative;
+}
+.neon-text {
+  text-shadow: var(--neon-shadow-strong);
+}
+.about-header p {
+  font-size: 18px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  max-width: 800px;
+  margin: 0 auto;
+}
+.about-mission,
+.about-vision {
+  margin-bottom: 40px;
+  padding: 20px;
+  /* UPDATED: Very dark background for inner boxes */
+  background: #222;
+  border-left: 4px solid var(--accent-color); /* Neon border */
+  border-radius: 4px;
+}
+.about-mission h3,
+.about-vision h3 {
+  font-size: 28px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+.about-mission p,
+.about-vision p {
+  font-size: 16px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+}
+
+/* Team Section */
+.team-section {
+  text-align: center;
+  margin-top: 40px;
+}
+.team-section h3 {
+  font-size: 32px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.team-member {
+  /* UPDATED: Dark card background */
+  background: #222;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+.team-member:hover {
+  transform: translateY(-5px);
+  /* Added a hover glow for the member card */
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1), 0 0 10px var(--accent-color);
+}
+.team-member img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+.team-member h4 {
+  font-size: 22px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  margin-bottom: 5px;
+}
+.team-member p {
+  font-size: 14px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  line-height: 1.4;
+}
+
+/* Contact Section */
+.contact {
+  padding: 40px 20px;
+  text-align: center;
+}
+.contact form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+  /* Added background to form for contrast */
+  background: #111;
+  padding: 20px;
+  border-radius: 8px;
+}
+.contact label {
+  font-size: 18px;
+  margin-bottom: 5px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+}
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  /* UPDATED: Dark background/border for inputs */
+  border: 1px solid #444;
+  background-color: #000;
+  color: var(--text-light);
+  border-radius: 5px;
+}
+.contact button {
+  background-color: var(--accent-color);
+  color: var(--text-dark); /* Dark text on neon button */
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-weight: 600;
+}
+.contact button:hover {
+  background-color: var(--accent-hover-color);
+}
+
+/* Property Listings Section */
+.property-listings {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.property-listings h1 {
+  text-align: center;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+.property-listings p {
+  text-align: center;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+.property {
+  /* UPDATED: Dark background for property cards */
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+  margin-bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  transition: transform 0.3s ease;
+}
+.property:hover {
+  transform: translateY(-5px);
+  /* Added a hover glow for the property card */
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1), 0 0 10px var(--accent-color);
+}
+.property img {
+  width: 100%;
+  max-width: 400px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.property:hover img {
+  transform: scale(1.05);
+}
+.property-info {
+  padding: 20px;
+  flex: 1;
+}
+.property-info h3 {
+  font-size: 24px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+.property-info p {
+  margin-bottom: 10px;
+  /* UPDATED: White color for clarity */
+  color: var(--text-light);
+}
+.property-info a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  /* Changed back to the dark colors for primary buttons on dark background */
+  background: linear-gradient(135deg, #00796b, #004d40);
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+  font-weight: 500;
+}
+.property-info a:hover {
+  background: linear-gradient(135deg, #004d40, #00796b);
+}
+
+/* Footer */
+footer {
+  background: var(--header-footer-bg);
+  text-align: center;
+  padding: 20px;
+  color: var(--text-light);
+  margin-top: 40px;
+  opacity: 1;
+}
+footer p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+/* New style for the added UI/UX text */
+footer .tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-color); 
+    letter-spacing: 1px;
+    margin-top: 10px;
+    display: block;
+    text-shadow: var(--neon-shadow-strong);
+}
+footer a {
+  color: var(--accent-color);
+  text-decoration: none;
+  text-shadow: 0 0 1px var(--accent-color);
+  transition: text-shadow 0.3s ease;
+}
+footer a:hover {
+  text-decoration: underline;
+  text-shadow: var(--neon-shadow-strong);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+  nav ul {
+    flex-direction: column;
+    margin-top: 10px;
+  }
+  nav ul li {
+    margin: 10px 0;
+  }
+  .property {
+    flex-direction: column;
+  }
+  .property img {
+    max-width: 100%;
+  }
+  .team {
+    flex-direction: column;
+    align-items: center;
+  }
+}
